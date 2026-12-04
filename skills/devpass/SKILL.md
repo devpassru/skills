@@ -16,7 +16,7 @@ Map the user's goal to the ecosystem building blocks:
 | :--- | :--- | :--- |
 | **Launch a landing page / waitlist** | **RunDeploy** + **Submito** + **RunPing** | Static/SPA hosting with SSL (`*.rundeploy.ru` or custom domain), zero-backend form intake, uptime + SSL alerts |
 | **Ship a Telegram Mini App (TMA)** | **RunDeploy** (`spaFallback: true`) + **Rekuro** + **RunPort** | Instant HTTPS URL for `@BotFather`, local preview via RunPort, T-Bank payments & subscriptions in kopecks |
-| **Build an AI-powered SaaS** | **RunGate** + **DevPass SSO** + **Rekuro** + **Adopto** + **Answero** | Rubles-billed LLM Gateway (`gateway.rungate.ru/v1`), unified auth, recurring billing, onboarding emails, AI+Telegram support |
+| **Build an AI-powered SaaS** | **RunGate** + **DevPass SSO** + **Rekuro** + **Adopto** + **Answero** | Rubles-billed LLM Gateway (`api.rungate.ru/v1`), unified auth, recurring billing, onboarding emails, AI+Telegram support |
 | **Use Cursor / Copilot / Claude without VPN** | **RunGate Smart DNS** | Zero-TLS-decryption DoH + SNI proxy for AI domains while local/Russian traffic goes direct |
 | **Show local work to a client / test webhooks** | **RunPort** | Zero-install `ssh -p 2222 -R ... srv.runport.ru` with HTTP logs and `--review` visual annotations |
 
@@ -45,7 +45,7 @@ Never mix up ecosystem token types:
 
 - **`DEVPASS_TOKEN` (`dp_live_<48 hex>`):** Master user API key from `https://id.devpass.ru`. Has full account scope (`["*"]`) across services. **Never** embed in browser JS, Astro/React bundles, or commit to Git. Store in `.env` (gitignored) or MCP config.
 - **`rdtok_...` (RunDeploy Deploy Token):** Scoped exclusively to `POST /api/v1/projects/:id/deployments`. Use this in CI/CD (`RUNDEPLOY_TOKEN`) instead of `DEVPASS_TOKEN`.
-- **`sk-...` (RunGate Gateway Key):** Created in RunGate (`rungate_create_gateway_key`) for LLM inference at `https://gateway.rungate.ru/v1`, with optional ruble spending cap (`limitRub`).
+- **`sk-...` (RunGate Gateway Key):** Created in RunGate (`rungate_create_gateway_key`) for LLM inference at `https://api.rungate.ru/v1`, with optional ruble spending cap (`limitRub`).
 - **`adopto_<tenant>_<project>_<key>_...` (Adopto Project Key):** Fine-grained 12-scope key for backend email/event integration.
 - **Public keys (`access_key` in Submito, `siteKey` in Answero):** Safe for client HTML, restricted to public intake/widget endpoints only.
 

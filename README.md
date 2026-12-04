@@ -35,7 +35,7 @@ npx skills add devpassru/skills --skill rekuro
 | [`devpass`](skills/devpass/SKILL.md) | **DevPass** | Ecosystem architecture, plan/quota strategy (`Free` vs `devpass_pro`), token hygiene, `@devpass/mcp` & `@devpass/auth-sdk` SSO |
 | [`submito`](skills/submito/SKILL.md) | **Submito** | Form intake patterns (HTML `303` vs SPA `Accept: application/json`), `botcheck` & ALTCHA anti-spam, payload limits, error diagnosis |
 | [`rundeploy`](skills/rundeploy/SKILL.md) | **RunDeploy** | Static/SPA/TMA & Bun serverless (`/api/*`) hosting, packaging rules, `@devpass/rundeploy` CLI, `rdtok_...` CI tokens, custom SSL & rollbacks |
-| [`rungate`](skills/rungate/SKILL.md) | **RunGate** | Choosing AI Gateway (`gateway.rungate.ru/v1`) vs Smart DNS (DoH + Zero-TLS-Decryption SNI proxy), model selection, OS/router setup & diagnostics |
+| [`rungate`](skills/rungate/SKILL.md) | **RunGate** | Choosing AI Gateway (`api.rungate.ru/v1`) vs Smart DNS (DoH + Zero-TLS-Decryption SNI proxy), model selection, OS/router setup & diagnostics |
 | [`runping`](skills/runping/SKILL.md) | **RunPing** | SRE check selection (`http`, `keyword`, `json`, `tcp`, auto SSL), anti-flap tuning, SSRF boundaries, `/s/:slug` status pages & incident triage |
 | [`runport`](skills/runport/SKILL.md) | **RunPort** | Zero-install SSH tunnels (`srv.runport.ru:2222`), webhook debugging, `--review` UI annotation loop, Vite `allowedHosts` & HMR fixes |
 | [`adopto`](skills/adopto/SKILL.md) | **Adopto** | Lifecycle email architecture, monotonic `profileVersion`, consent/unsubscribe rules, idempotent events, safe template/flow authoring & DNS checks |

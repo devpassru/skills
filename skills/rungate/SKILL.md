@@ -1,6 +1,6 @@
 ---
 name: rungate
-description: "Expert guide for RunGate AI Gateway (gateway.rungate.ru/v1) and Smart DNS (dns.rungate.ru). Use when choosing between AI Gateway and Smart DNS, integrating OpenAI/Python/TS SDKs with ruble billing, selecting models (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi), setting up DoH/DoT on macOS, Windows, Linux, iOS, Android, or routers without VPN, or debugging DNS/gateway issues."
+description: "Expert guide for RunGate AI Gateway (api.rungate.ru/v1) and Smart DNS (dns.rungate.ru). Use when choosing between AI Gateway and Smart DNS, integrating OpenAI/Python/TS SDKs with ruble billing, selecting models (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi), setting up DoH/DoT on macOS, Windows, Linux, iOS, Android, or routers without VPN, or debugging DNS/gateway issues."
 license: MIT
 ---
 
@@ -14,15 +14,15 @@ Diagnose the user's goal first:
 
 | User Need | Use | Why |
 | :--- | :--- | :--- |
-| **Build an app, bot, or script calling LLMs** | **AI Gateway** (`https://gateway.rungate.ru/v1`) | Single OpenAI-compatible API, ruble top-up via DevPass ID, per-key spending caps (`limitRub`), token/cost telemetry |
+| **Build an app, bot, or script calling LLMs** | **AI Gateway** (`https://api.rungate.ru/v1`) | Single OpenAI-compatible API, ruble top-up via DevPass ID, per-key spending caps (`limitRub`), token/cost telemetry |
 | **Use Cursor, Copilot, Antigravity, Claude Desktop, ChatGPT Web, or native Anthropic SDK** | **Smart DNS** (`https://dns.rungate.ru/dns-query`) | Zero-TLS-decryption DoH + SNI proxy routes only AI domains through `88.218.171.12` while Russian banks, Gosuslugi, and local sites go direct |
 | **Both** | Configure both | Gateway for production backend code; Smart DNS on dev machine/router for IDE and browser tools |
 
-## 2. AI Gateway (`https://gateway.rungate.ru/v1`)
+## 2. AI Gateway (`https://api.rungate.ru/v1`)
 
 ### Auth & Billing Model
 - **Control Plane (`https://app.rungate.ru/api/*`):** Uses `DEVPASS_TOKEN` (`dp_live_...`) to manage keys and check billing.
-- **Inference Plane (`https://gateway.rungate.ru/v1`):** Uses a **`sk-...` Gateway key** (48 hex chars), created via `rungate_create_gateway_key` or `POST /api/gateway/keys` with optional `limitRub`. **Never** pass `dp_live_...` to the gateway or embed `sk-...` in browser bundles.
+- **Inference Plane (`https://api.rungate.ru/v1`):** Uses a **`sk-...` Gateway key** (48 hex chars), created via `rungate_create_gateway_key` or `POST /api/gateway/keys` with optional `limitRub`. **Never** pass `dp_live_...` to the gateway or embed `sk-...` in browser bundles.
 - **Billing:** Pay-as-you-go in rubles (`1 RUB = 5,000 Quota`). Top up via DevPass ID (`https://id.devpass.ru`, min 100 RUB). Streaming (`stream: true` SSE) is supported across all models.
 
 ### Model Selection Matrix (Configured Models)
@@ -36,7 +36,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: process.env.RUNGATE_GATEWAY_KEY, // sk-...
-  baseURL: "https://gateway.rungate.ru/v1",
+  baseURL: "https://api.rungate.ru/v1",
 });
 ```
 ```python
@@ -45,7 +45,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.environ["RUNGATE_GATEWAY_KEY"],
-    base_url="https://gateway.rungate.ru/v1",
+    base_url="https://api.rungate.ru/v1",
 )
 ```
 > **Note:** OpenAI SDK works 100% for all models (including Claude) via `/v1/chat/completions`. If the user specifically needs the **official Anthropic SDK** talking directly to `api.anthropic.com`, use **Smart DNS** instead.
@@ -76,7 +76,7 @@ client = OpenAI(
   ```
 - **Test Gateway key & model:**
   ```bash
-  curl https://gateway.rungate.ru/v1/chat/completions \
+  curl https://api.rungate.ru/v1/chat/completions \
     -H "Authorization: Bearer $RUNGATE_GATEWAY_KEY" \
     -H "Content-Type: application/json" \
     -d '{"model": "claude-sonnet-5-5", "messages": [{"role": "user", "content": "ping"}]}'
